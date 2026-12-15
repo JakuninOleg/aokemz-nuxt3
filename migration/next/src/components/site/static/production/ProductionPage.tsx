@@ -1,3 +1,6 @@
+import { editorial, editorialPhoto, photoAttrs, value } from '@/lib/editorial-content';
+import { editorialHero } from '@/lib/editorial-hero';
+import { EditorialHeroPhoto } from '../../EditorialHeroPhoto';
 import Link from '@/components/site/PublicLink';
 import {
   PRODUCTION_CAPABILITIES,
@@ -10,25 +13,20 @@ import {
 import { CtaBand } from '../CtaBand';
 import { ProductionLineIcon } from '../ProductionLineIcon';
 
-export function ProductionPage() {
+export async function ProductionPage() {
+  const [copy, hero, stages, gallery, banner] = await Promise.all([
+    editorial('production-editorial'), editorialHero('production-editorial'),
+    Promise.all(PRODUCTION_STAGES.map((_, i) => editorialPhoto('production-editorial', `stage${i + 1}`))),
+    Promise.all(PRODUCTION_GALLERY.map((_, i) => editorialPhoto('production-editorial', `gallery${i + 1}`))),
+    editorialPhoto('production-editorial', 'cta'),
+  ]);
   return (
     <main className="kemz-home kemz-production">
       <section
         className="production-hero internal-hero internal-hero--mobile-surface internal-hero--mobile-about"
         aria-labelledby="production-title"
       >
-        <picture>
-          <source media="(max-width: 767px)" srcSet={PRODUCTION_HERO.mobileImage} />
-          <img
-            className="production-hero__image internal-hero__image"
-            src={PRODUCTION_HERO.image}
-            alt={PRODUCTION_HERO.imageAlt}
-            width={1280}
-            height={720}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
+        <EditorialHeroPhoto photo={hero} className="production-hero__image internal-hero__image" />
         <div className="ref-container production-hero__content internal-hero__content">
           <nav className="production-hero__crumbs internal-hero__crumbs" aria-label="Хлебные крошки">
             <Link href="/">Главная</Link>
@@ -36,8 +34,8 @@ export function ProductionPage() {
             <span>Производство</span>
           </nav>
 
-          <h1 id="production-title">{PRODUCTION_HERO.title}</h1>
-          <p className="production-hero__lead">{PRODUCTION_HERO.lead}</p>
+          <h1 id="production-title">{value(copy.hero?.title, PRODUCTION_HERO.title)}</h1>
+          <p className="production-hero__lead">{value(copy.hero?.text, PRODUCTION_HERO.lead)}</p>
 
           <p className="production-hero__rail" aria-hidden="true">
             <span className="production-hero__rail-line" />
@@ -62,29 +60,26 @@ export function ProductionPage() {
       <section className="production-section ref-container" aria-labelledby="production-stages-title">
         <div className="production-section__head">
           <div>
-            <h2 id="production-stages-title">Этапы производства</h2>
-            <p>От конструкции до стенда: ключевые процессы площадки в Карпинске.</p>
+            <h2 id="production-stages-title">{value(copy.stages?.title, 'Этапы производства')}</h2>
+            <p>{value(copy.stages?.text, 'От конструкции до стенда: ключевые процессы площадки в Карпинске.')}</p>
           </div>
           <Link href="/products" className="production-link">
             Подробнее <span aria-hidden="true">→</span>
           </Link>
         </div>
         <ol className="production-stages">
-          {PRODUCTION_STAGES.map((stage) => (
+          {PRODUCTION_STAGES.map((stage, index) => (
             <li key={stage.number}>
               <div className="production-stages__media">
                 <img
-                  src={stage.image}
-                  alt={stage.alt}
-                  width={800}
-                  height={600}
+                  {...photoAttrs(stages[index], stage.image, stage.alt, 800, 600, '(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 24vw')}
                   loading="lazy"
                   decoding="async"
                 />
                 <strong>{stage.number}</strong>
               </div>
-              <h3>{stage.title}</h3>
-              <p>{stage.text}</p>
+              <h3>{value(copy[`stage${index + 1}`]?.title, stage.title)}</h3>
+              <p>{value(copy[`stage${index + 1}`]?.text, stage.text)}</p>
             </li>
           ))}
         </ol>
@@ -114,17 +109,14 @@ export function ProductionPage() {
       <section className="production-section ref-container" aria-labelledby="production-gallery-title">
         <h2 id="production-gallery-title">Наше производство</h2>
         <div className="production-gallery">
-          {PRODUCTION_GALLERY.map((item) => (
+          {PRODUCTION_GALLERY.map((item, index) => (
             <figure key={item.title} className={item.featured ? 'is-featured' : undefined}>
               <img
-                src={item.image}
-                alt={item.alt}
-                width={1200}
-                height={800}
+                {...photoAttrs(gallery[index], item.image, item.alt, 1200, 800, item.featured ? '(max-width: 767px) 100vw, 65vw' : '(max-width: 767px) 100vw, 34vw')}
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>{item.title}</figcaption>
+              <figcaption>{value(copy[`gallery${index + 1}`]?.caption, item.title)}</figcaption>
             </figure>
           ))}
         </div>
@@ -133,10 +125,9 @@ export function ProductionPage() {
       <section className="production-quality" aria-labelledby="quality-title">
         <div className="ref-container production-quality__grid">
           <div>
-            <h2 id="quality-title">Контроль качества</h2>
+            <h2 id="quality-title">{value(copy.quality?.title, 'Контроль качества')}</h2>
             <p>
-              Машины проходят электрические и механические испытания на стендах завода. Продукция
-              соответствует требованиям ГОСТ и ТУ.
+              {value(copy.quality?.text, 'Машины проходят электрические и механические испытания на стендах завода. Продукция соответствует требованиям ГОСТ и ТУ.')}
             </p>
           </div>
           <ul>
@@ -151,11 +142,12 @@ export function ProductionPage() {
       </section>
 
       <CtaBand
-        title={PRODUCTION_CTA.title}
-        lead={PRODUCTION_CTA.lead}
+        title={value(copy.cta?.title, PRODUCTION_CTA.title)}
+        lead={value(copy.cta?.text, PRODUCTION_CTA.lead)}
         image={PRODUCTION_CTA.image}
         imageAlt={PRODUCTION_CTA.imageAlt}
-        buttonLabel={PRODUCTION_CTA.button}
+        replacement={banner}
+        buttonLabel={value(copy.cta?.caption, PRODUCTION_CTA.button)}
         aside={PRODUCTION_CTA.aside}
         titleId="production-cta-title"
       />

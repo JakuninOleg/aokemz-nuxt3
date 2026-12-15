@@ -99,9 +99,15 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     contacts: Contact;
+    'home-editorial': HomeEditorial;
+    'about-editorial': AboutEditorial;
+    'production-editorial': ProductionEditorial;
   };
   globalsSelect: {
     contacts: ContactsSelect<false> | ContactsSelect<true>;
+    'home-editorial': HomeEditorialSelect<false> | HomeEditorialSelect<true>;
+    'about-editorial': AboutEditorialSelect<false> | AboutEditorialSelect<true>;
+    'production-editorial': ProductionEditorialSelect<false> | ProductionEditorialSelect<true>;
   };
   locale: null;
   widgets: {
@@ -168,7 +174,7 @@ export interface User {
   collection: 'users';
 }
 /**
- * Фото: JPEG (.jpg/.jpeg), PNG или WebP, до 10 МБ, до 40 мегапикселей и до 10 000 px по каждой стороне. Рекомендуется 1600–2400 px по длинной стороне. Анимация, GIF, HEIC и SVG не поддерживаются. Документы: PDF или DOCX, до 20 МБ. Для сайта автоматически создаются WebP-копии без увеличения; оригинал сохраняется. Повреждённый файл или ошибка обработки отменяют сохранение. Если фото слишком большое, уменьшите его в Squoosh (https://squoosh.app/): задайте размер 1600–2400 px по длинной стороне, выберите WebP и сравните качество с оригиналом перед сохранением.
+ * Фото: JPEG (.jpg/.jpeg), PNG или WebP, до 10 МБ. Анимация, GIF, HEIC и SVG не поддерживаются. Документы: PDF или DOCX, до 20 МБ. Для сайта автоматически создаются WebP-копии; оригинал сохраняется. Повреждённый файл или ошибка обработки отменяют сохранение.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -500,7 +506,7 @@ export interface Document {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Обращения со всех форм сайта. Заявка сохраняется до отправки почтового уведомления. Контакты доступны только администраторам.
+ * Обращения со всех форм сайта. Заявка сохраняется до отправки почтового уведомления. Редактор может просматривать заявки; обработка и удаление доступны администратору.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
@@ -887,6 +893,389 @@ export interface Contact {
   createdAt?: string | null;
 }
 /**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-editorial".
+ */
+export interface HomeEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-editorial".
+ */
+export interface AboutEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  today?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  story?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  archive?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  aerial?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  people?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  cycle?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability1?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability2?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability3?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability4?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  quality?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "production-editorial".
+ */
+export interface ProductionEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  stages?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+  };
+  stage1?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  stage2?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  stage3?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  stage4?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  stage5?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  gallery1?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  gallery2?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  gallery3?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  gallery4?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  gallery5?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  quality?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+  };
+  cta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contacts_select".
  */
@@ -907,6 +1296,215 @@ export interface ContactsSelect<T extends boolean = true> {
         id?: T;
       };
   address?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-editorial_select".
+ */
+export interface HomeEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-editorial_select".
+ */
+export interface AboutEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  today?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  story?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  archive?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  aerial?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  people?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  cycle?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  capability1?:
+    | T
+    | {
+        text?: T;
+        image?: T;
+      };
+  capability2?:
+    | T
+    | {
+        text?: T;
+        image?: T;
+      };
+  capability3?:
+    | T
+    | {
+        text?: T;
+        image?: T;
+      };
+  capability4?:
+    | T
+    | {
+        text?: T;
+        image?: T;
+      };
+  quality?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "production-editorial_select".
+ */
+export interface ProductionEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  stages?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  stage1?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  stage2?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  stage3?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  stage4?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  stage5?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  gallery1?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  gallery2?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  gallery3?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  gallery4?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  gallery5?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  quality?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

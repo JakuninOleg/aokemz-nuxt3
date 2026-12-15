@@ -1,16 +1,15 @@
+import { editorial, editorialPhoto, photoAttrs, value } from '@/lib/editorial-content';
 import Link from '@/components/site/PublicLink';
 import { ABOUT_TODAY } from '@/lib/static-content/about';
 import { OutlineIcon } from '../OutlineIcon';
 
-export function AboutToday() {
+export async function AboutToday() {
+  const [copy, photo] = await Promise.all([editorial('about-editorial'), editorialPhoto('about-editorial', 'today')]);
   return (
     <section className="abt-today" aria-labelledby="about-today-title">
       <div className="abt-today__media">
         <img
-          src={ABOUT_TODAY.image}
-          alt={ABOUT_TODAY.imageAlt}
-          width={1600}
-          height={1000}
+          {...photoAttrs(photo, ABOUT_TODAY.image, ABOUT_TODAY.imageAlt, 1600, 1000, '(max-width: 767px) 100vw, 80vw')}
           loading="lazy"
           decoding="async"
         />
@@ -18,9 +17,9 @@ export function AboutToday() {
       <div className="abt-today__copy">
         <p className="ref-label">{ABOUT_TODAY.tag}</p>
         <h2 id="about-today-title" className="ref-title">
-          {ABOUT_TODAY.title}
+          {value(copy.today?.title, ABOUT_TODAY.title)}
         </h2>
-        <p className="ref-body">{ABOUT_TODAY.lead}</p>
+        <p className="ref-body">{value(copy.today?.text, ABOUT_TODAY.lead)}</p>
         <ul className="abt-today__points">
           {ABOUT_TODAY.points.map((point) => (
             <li key={point.title}>

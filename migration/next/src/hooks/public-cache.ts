@@ -18,3 +18,5 @@ function invalidate(path = '/', type: 'layout' | 'page' = 'layout') {
 export const publicContentChanged: CollectionAfterChangeHook = ({ doc }) => { invalidate(); return doc; };
 export const publicContentDeleted: CollectionAfterDeleteHook = ({ doc }) => { invalidate(); return doc; };
 export const contactsChanged: GlobalAfterChangeHook = ({ doc }) => { invalidate('/contacts', 'page'); return doc; };
+
+export const editorialChanged = (path: string): GlobalAfterChangeHook => ({ doc }) => { invalidate(path, 'page'); return doc; };

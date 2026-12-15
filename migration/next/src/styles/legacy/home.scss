@@ -1971,3 +1971,14 @@
     margin-left: 0;
   }
 }
+
+
+/* Preserve headline contrast on the approved homepage crop and future photos. */
+.kemz-home .ref-hero::after {
+  background: linear-gradient(90deg, #031727db 0%, #031727a8 39%, #0317271a 72%, #03172715);
+}
+@media (max-width: 600px) {
+  .kemz-home .ref-hero::after {
+    background: linear-gradient(90deg, #031727dc, #03172769), linear-gradient(0deg, #03172796, transparent 58%);
+  }
+}

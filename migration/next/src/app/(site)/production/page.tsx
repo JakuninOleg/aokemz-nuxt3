@@ -3,6 +3,8 @@ import { JsonLd } from '@/components/site/Content';
 import { breadcrumbJsonLd, PAGE_SEO, pageMetadata } from '@/lib/static-content/page-seo';
 import { PRODUCTION_HERO } from '@/lib/static-content/production';
 
+export const revalidate = 3600;
+
 export const metadata = pageMetadata({
   ...PAGE_SEO.production,
   ogImage: `https://aokemz.ru${PRODUCTION_HERO.image}`,
@@ -11,7 +13,6 @@ export const metadata = pageMetadata({
 export default function ProductionRoute() {
   return (
     <>
-      <link rel="preload" as="image" href={PRODUCTION_HERO.image} type="image/webp" />
       <JsonLd
         value={breadcrumbJsonLd([
           { name: 'Главная', path: '/' },

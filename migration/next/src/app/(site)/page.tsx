@@ -11,28 +11,6 @@ export const metadata: Metadata = pageMetadata({
   path: '/',
 });
 
-export default async function Page() {
-  return (
-    <>
-      <link
-        rel="preload"
-        as="image"
-        href="/media/generated/hero-quarry-dragline-wide-v12.avif"
-        type="image/avif"
-        fetchPriority="high"
-        media="(min-width: 601px)"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href="/media/generated/hero-quarry-mobile-v2-1024.avif"
-        fetchPriority="high"
-        type="image/avif"
-        imageSrcSet="/media/generated/hero-quarry-mobile-v2-640.avif 640w, /media/generated/hero-quarry-mobile-v2-832.avif 832w, /media/generated/hero-quarry-mobile-v2-1024.avif 1024w"
-        imageSizes="100vw"
-        media="(max-width: 600px)"
-      />
-      <HomePage />
-    </>
-  );
+export default function Page() {
+  return <HomePage />;
 }

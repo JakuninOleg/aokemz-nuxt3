@@ -1,3 +1,5 @@
+import { photoAttrs } from '@/lib/editorial-content';
+import type { PublicMedia } from '@/lib/public-content';
 import { ActionButton } from './ActionButton';
 
 type Props = {
@@ -5,6 +7,7 @@ type Props = {
   lead: string;
   image: string;
   imageAlt: string;
+  replacement?: PublicMedia | null;
   buttonLabel: string;
   buttonTo?: string;
   aside?: readonly string[];
@@ -16,6 +19,7 @@ export function CtaBand({
   lead,
   image,
   imageAlt,
+  replacement = null,
   buttonLabel,
   buttonTo = '/contacts',
   aside = [],
@@ -25,10 +29,7 @@ export function CtaBand({
     <section className="ref-photo-cta" aria-labelledby={titleId}>
       <img
         className="ref-photo-cta__image"
-        src={image}
-        alt={imageAlt}
-        width={2048}
-        height={700}
+        {...photoAttrs(replacement, image, imageAlt, 2048, 700, '100vw')}
         loading="lazy"
         decoding="async"
       />

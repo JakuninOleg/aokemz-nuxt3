@@ -1,0 +1,163 @@
+
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { randomBytes } from 'node:crypto';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import EmbeddedPostgres from 'embedded-postgres';
+import { createLocalReq, getPayload, type Payload } from 'payload';
+import sharp from 'sharp';
+
+const dir = await mkdtemp(path.join(tmpdir(), 'kemz-editorial-'));
+const listen = async (server: ReturnType<typeof createServer>) => {
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  return (server.address() as AddressInfo).port;
+};
+const allocated = createServer();
+const pgPort = await listen(allocated);
+await new Promise<void>((resolve, reject) => allocated.close(error => error ? reject(error) : resolve()));
+const storage = new Map<string, { bytes: Buffer; type: string }>();
+const s3 = createServer(async (req, res) => {
+  const key = decodeURIComponent(new URL(req.url!, 'http://127.0.0.1').pathname);
+  if (req.method === 'PUT') {
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(chunk);
+    storage.set(key, { bytes: Buffer.concat(chunks), type: req.headers['content-type'] || 'application/octet-stream' });
+    res.setHeader('ETag', '"local-test"');
+    res.end();
+  } else if (req.method === 'GET' || req.method === 'HEAD') {
+    const file = storage.get(key);
+    if (!file) return void res.writeHead(404).end();
+    res.writeHead(200, { 'Content-Type': file.type, 'Content-Length': file.bytes.length });
+    res.end(req.method === 'HEAD' ? undefined : file.bytes);
+  } else if (req.method === 'DELETE') {
+    storage.delete(key);
+    res.writeHead(204).end();
+  } else res.writeHead(405).end();
+});
+const s3Port = await listen(s3);
+const password = randomBytes(22).toString('hex');
+for (const key of ['DATABASE_CA_CERT', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'SMTP_PASSWORD']) delete process.env[key];
+Object.assign(process.env, {
+  NODE_ENV: 'production',
+  PAYLOAD_SECRET: randomBytes(32).toString('hex'),
+  DATABASE_URL: `postgresql://kemz:${password}@127.0.0.1:${pgPort}/postgres`,
+  S3_BUCKET: 'kemz-editorial-local', S3_ENDPOINT: `http://127.0.0.1:${s3Port}`, S3_REGION: 'test-1',
+  S3_ACCESS_KEY_ID: 'dummy', S3_SECRET_ACCESS_KEY: 'dummy', PUBLIC_SITE_URL: 'http://127.0.0.1:3100',
+});
+const postgres = new EmbeddedPostgres({
+  databaseDir: path.join(dir, 'pg'), user: 'kemz', password, port: pgPort,
+  persistent: true, authMethod: 'scram-sha-256', createPostgresUser: false,
+  initdbFlags: ['--encoding=UTF8', '--locale=C', '--no-sync'], postgresFlags: ['-h', '127.0.0.1'],
+});
+let payload: Payload | undefined;
+let started = false;
+try {
+  await postgres.initialise();
+  await postgres.start();
+  started = true;
+  const config = (await import('../src/payload.config')).default;
+  payload = await getPayload({ config });
+  await payload.db.migrate();
+  const adminUser = await payload.create({ collection: 'users', data: {
+    role: 'administrator', email: 'admin@example.test', password: randomBytes(24).toString('hex'),
+  } });
+  const editorUser = await payload.create({ collection: 'users', data: {
+    role: 'editor', email: 'editor@example.test', password: randomBytes(24).toString('hex'),
+  } });
+  const editor = await createLocalReq({ user: { ...editorUser, collection: 'users' } }, payload);
+  const admin = await createLocalReq({ user: { ...adminUser, collection: 'users' } }, payload);
+  const bin = await sharp({ create: { width: 2200, height: 1100, channels: 3, background: '#315578' } }).jpeg().toBuffer();
+  const upload = (sl: Payload, alt?: string) => sl.create({ collection: 'media', req: editor, overrideAccess: false,
+    data: { title: 'Пробный снимок', alt }, file: { name: 'local-probe.jpg', mimetype: 'image/jpeg', data: bin, size: bin.length },
+  });
+  const photo = await upload(payload, 'Пробный снимок завода');
+  for (const [size, width] of [['mobile', 480], ['content', 960], ['wide', 1600]] as const) {
+    const variant = photo.sizes?.[size];
+    assert.equal(variant?.width, width);
+    assert.equal(variant?.mimeType, 'image/webp');
+    const object = [...storage].find(([name]) => name.endsWith('/' + variant!.filename));
+    assert.ok(object);
+    assert.equal((await sharp(object[1].bytes).metadata()).format, 'webp');
+  }
+  await assert.rejects(payload.updateGlobal({ slug: 'home-editorial', overrideAccess: false, data: { hero: { title: 'Anonymous' } } }));
+  const withoutAlt = await upload(payload);
+  await assert.rejects(payload.updateGlobal({ slug: 'home-editorial', req: editor, overrideAccess: false,
+    data: { hero: { image: withoutAlt.id } } }), /альтернативный текст/);
+  const pdf = await readFile('public/docs/kemz-privacy-policy.pdf');
+  const document = await payload.create({ collection: 'media', req: editor, overrideAccess: false,
+    data: { title: 'Пробный PDF' }, file: { name: 'local.pdf', mimetype: 'application/pdf', data: pdf, size: pdf.length },
+  });
+  await assert.rejects(payload.updateGlobal({ slug: 'home-editorial', req: editor, overrideAccess: false,
+    data: { hero: { image: document.id } } }));
+  for (const slug of ['home-editorial', 'about-editorial', 'production-editorial'] as const) {
+    const page = await payload.updateGlobal({ slug, req: editor, overrideAccess: false, depth: 0,
+      data: { hero: { title: 'Изменено редактором', text: 'Локальная проверка', image: photo.id, mobileImage: photo.id } },
+    });
+    assert.equal(page.hero?.title, 'Изменено редактором');
+    assert.equal(page.hero?.mobileImage, photo.id);
+    await assert.rejects(payload.findGlobal({ slug, overrideAccess: false }));
+  }
+  await assert.rejects(payload.delete({ collection: 'media', id: photo.id, req: admin, overrideAccess: false }), /Фото используется/);
+  if (process.argv.includes('--standalone')) {
+    const build = spawn(process.platform === 'win32' ? 'cmd.exe' : 'npm',
+      process.platform === 'win32' ? ['/d', '/c', 'npm.cmd run build'] : ['run', 'build'],
+      { stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } });
+    const [exit] = await once(build, 'exit');
+    assert.equal(exit, 0, 'standalone build');
+    const allocatedWeb = createServer();
+    const webPort = await listen(allocatedWeb);
+    await new Promise<void>(resolve => allocatedWeb.close(() => resolve()));
+    const site = spawn(process.execPath, ['.next/standalone/server.js'], {
+      env: { ...process.env, PORT: String(webPort), HOSTNAME: '127.0.0.1' }, stdio: 'inherit',
+    });
+    try {
+      const url = `http://127.0.0.1:${webPort}`;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const ping = await fetch(url);
+          await ping.body?.cancel();
+          break;
+        } catch (error) {
+          if (attempt === 59) throw error;
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+      }
+      for (const route of ['/', '/about', '/production']) {
+        const response = await fetch(url + route);
+        assert.equal(response.status, 200, route);
+        const html = await response.text();
+        assert.match(html, /Изменено редактором/);
+        assert.ok(/local-probe[^" ]+\.webp/.test(html), 'optimized image: ' + route);
+        assert.ok(!/local-probe\.jpg/.test(html), 'no original: ' + route);
+        assert.match(html, /imageSrcSet|imagesrcset/);
+      }
+      for (const [file, budget, mime] of [
+        ['wide.avif', 97944, 'avif'], ['mobile-832.avif', 53644, 'avif'],
+        ['wide.webp', 165338, 'webp'], ['mobile-640.webp', 109202, 'webp'],
+        ['mobile-832.webp', 171250, 'webp'], ['mobile-1024.webp', 239462, 'webp'],
+      ] as const) {
+        const packaged = await fetch(url + '/media/editorial/kemz-home-client-20261130-' + file);
+        assert.equal(packaged.status, 200);
+        assert.equal(packaged.headers.get('content-type'), 'image/' + mime);
+        assert.ok((await packaged.arrayBuffer()).byteLength <= budget);
+      }
+      console.log('PASS: packaged Next app renders all three editable pages, requests WebP derivatives, serves AVIF defaults within previous byte budgets');
+    } finally {
+      if (site.exitCode == null) {
+        site.kill();
+        await once(site, 'exit');
+      }
+    }
+  }
+  console.log('PASS: additive migrations; editor permissions; three page saves; independent mobile image; PDF and missing alt rejected; WebP files 480/960/1600 in isolated S3; media in use cannot be deleted');
+} finally {
+  if (payload) await payload.destroy();
+  await new Promise<void>(resolve => s3.close(() => resolve()));
+  if (started) await postgres.stop();
+  console.log("Isolated test DB directory:", dir);
+}
