@@ -1,17 +1,16 @@
 import { editorialPhoto } from './editorial-content';
-import type { EditorialPage } from './editorial-fields';
+import { HOME_BANNER_BASE, type EditorialPage } from './editorial-fields';
 import type { HeroPicture } from '@/components/site/EditorialHeroPhoto';
 import { ABOUT_HERO } from './static-content/about';
 import { PRODUCTION_HERO } from './static-content/production';
 
-const homeBase = '/media/editorial/kemz-home-client-20261130';
 const homeMobile = (format: 'avif' | 'webp') =>
-  [640, 832, 1024].map(width => `${homeBase}-mobile-${width}.${format} ${width}w`).join(', ');
+  [640, 830, 1024].map(width => `${HOME_BANNER_BASE}-mobile-${width}.${format} ${width}w`).join(', ');
 const aboutAvif = '/media/about/about-hero-archive-delivery-v2.avif';
 const defaults = {
-  'home-editorial': { src: `${homeBase}-wide.webp`,
-    alt: 'Иллюстрация: здание КЭМЗ и карьерный экскаватор', width: 1600, height: 712, breakpoint: 600,
-    desktop: { srcSet: `${homeBase}-wide.avif`, type: 'image/avif' },
+  'home-editorial': { src: `${HOME_BANNER_BASE}-wide.webp`,
+    alt: 'Иллюстрация: здание КЭМЗ и карьерный экскаватор', width: 1600, height: 710, breakpoint: 600,
+    desktop: { srcSet: `${HOME_BANNER_BASE}-wide.avif`, type: 'image/avif' },
     mobile: { srcSet: homeMobile('avif'), type: 'image/avif' },
     mobileFallback: { srcSet: homeMobile('webp'), type: 'image/webp' } },
   'about-editorial': { src: ABOUT_HERO.image, alt: ABOUT_HERO.imageAlt, width: 2048, height: 768, breakpoint: 767,

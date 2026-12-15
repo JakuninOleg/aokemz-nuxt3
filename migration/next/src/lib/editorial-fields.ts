@@ -1,3 +1,4 @@
+export const HOME_BANNER_BASE = '/media/editorial/kemz-home-winter-v2';
 export const HOME_TITLE = 'Электрические\nмашины для\nгорнодобывающей\nтехники';
 export const HOME_LEAD = 'Проектируем, производим и испытываем двигатели и генераторы для экскаваторов, карьерных самосвалов и шахтной техники.';
 

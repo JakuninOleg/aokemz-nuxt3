@@ -1,6 +1,6 @@
 import { CATEGORY_CTA, CATEGORY_HERO_OVERRIDES, PRODUCTS_CTA, PRODUCTS_HERO } from './catalog-banners';
 import { CONTACTS_ADDRESS, CONTACTS_FORM, CONTACTS_HERO } from './contacts-content';
-import { HOME_LEAD, HOME_TITLE, categorySlots, type EditorialPage } from './editorial-fields';
+import { HOME_BANNER_BASE, HOME_LEAD, HOME_TITLE, categorySlots, type EditorialPage } from './editorial-fields';
 import { HOME_CAPABILITY_CARDS, HOME_SHOWCASE_TILES } from './home-content';
 import { NEWS_CTA, NEWS_HERO } from './news-content';
 import {
@@ -42,12 +42,11 @@ export const PRODUCTION_QUALITY_COPY = {
   title: 'Контроль качества',
   text: 'Машины проходят электрические и механические испытания на стендах завода. Продукция соответствует требованиям ГОСТ и ТУ.',
 } as const;
-const homeBanner = '/media/editorial/kemz-home-client-20261130';
 
 export const editorialDefaults: Record<EditorialPage, Record<string, SlotDefault>> = {
   'home-editorial': {
     hero: { title: HOME_TITLE, text: HOME_LEAD, caption: 'Перейти в каталог',
-      image: homeBanner + '-wide.webp', mobileImage: homeBanner + '-mobile-832.webp' },
+      image: HOME_BANNER_BASE + '-wide.webp', mobileImage: HOME_BANNER_BASE + '-mobile-830.webp' },
     ...numbered('showcase', HOME_SHOWCASE_TILES, item => ({ image: '/media/generated/' + item.image + '-720.webp' })),
     ...numbered('capability', HOME_CAPABILITY_CARDS, item => ({ image: '/media/generated/' + item.image + '-720.webp' })),
     engineering: { ...HOME_ENGINEERING_COPY, image: '/media/generated/production-steel-rotor-v1.webp' },

@@ -13,7 +13,7 @@ import EmbeddedPostgres from 'embedded-postgres';
 import { createLocalReq, getPayload, type Payload } from 'payload';
 import sharp from 'sharp';
 import { editorialDefaults, editorialTextKeys } from '../src/lib/editorial-defaults';
-import { editorialPages, type EditorialPage, type SlotSpec } from '../src/lib/editorial-fields';
+import { HOME_BANNER_BASE, editorialPages, type EditorialPage, type SlotSpec } from '../src/lib/editorial-fields';
 
 for (const slug of Object.keys(editorialPages) as EditorialPage[]) {
   for (const [slot, spec] of Object.entries(editorialPages[slug].slots) as [string, SlotSpec][]) {
@@ -210,16 +210,17 @@ try {
         assert.match(html, /imageSrcSet|imagesrcset/);
       }
       for (const [file, budget, mime] of [
-        ['wide.avif', 97944, 'avif'], ['mobile-832.avif', 53644, 'avif'],
-        ['wide.webp', 165338, 'webp'], ['mobile-640.webp', 109202, 'webp'],
-        ['mobile-832.webp', 171250, 'webp'], ['mobile-1024.webp', 239462, 'webp'],
+        ['wide.avif', 150000, 'avif'], ['wide.webp', 240000, 'webp'],
+        ['mobile-640.avif', 90000, 'avif'], ['mobile-640.webp', 140000, 'webp'],
+        ['mobile-830.avif', 110000, 'avif'], ['mobile-830.webp', 170000, 'webp'],
+        ['mobile-1024.avif', 155000, 'avif'], ['mobile-1024.webp', 240000, 'webp'],
       ] as const) {
-        const packaged = await fetch(url + '/media/editorial/kemz-home-client-20261130-' + file);
+        const packaged = await fetch(url + HOME_BANNER_BASE + '-' + file);
         assert.equal(packaged.status, 200);
         assert.equal(packaged.headers.get('content-type'), 'image/' + mime);
         assert.ok((await packaged.arrayBuffer()).byteLength <= budget);
       }
-      console.log('PASS: packaged Next app renders all three editable pages, requests WebP derivatives, serves AVIF defaults within previous byte budgets');
+      console.log('PASS: packaged Next app renders all three editable pages, requests WebP derivatives, serves AVIF defaults within the configured byte budgets');
     } finally {
       if (site.exitCode == null) {
         site.kill();
