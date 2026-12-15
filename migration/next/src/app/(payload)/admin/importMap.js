@@ -24,6 +24,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_4983547489883e3cf143c4573fdcbd70 } from '../../../components/cms/OJEditorialMedia'
 import { default as default_62cd7c073a84a060c2c23b3f59b390ca } from '../../../components/cms/OJNav'
 import { default as default_79f2305057b65316bd86395282167fdb } from '../../../components/cms/OJHeader'
 import { default as default_a3544f200bf2610047b937c8baee6bb9 } from '../../../components/cms/OJBrand'
@@ -61,6 +62,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/cms/OJEditorialMedia#default": default_4983547489883e3cf143c4573fdcbd70,
   "/components/cms/OJNav#default": default_62cd7c073a84a060c2c23b3f59b390ca,
   "/components/cms/OJHeader#default": default_79f2305057b65316bd86395282167fdb,
   "/components/cms/OJBrand#default": default_a3544f200bf2610047b937c8baee6bb9,

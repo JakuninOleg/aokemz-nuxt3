@@ -1,4 +1,6 @@
 import { editorialPhoto, photoAttrs, editorial, value } from '@/lib/editorial-content';
+import { ABOUT_CTA_COPY } from '@/lib/editorial-defaults';
+import { Multiline } from '../multiline';
 import { ActionButton } from '../ActionButton';
 
 export async function AboutCta() {
@@ -10,14 +12,14 @@ export async function AboutCta() {
         <div>
           <p className="abt-cta__label">Технический отдел</p>
           <h2 id="about-cta-title">
-            {copy.cta?.title?.trim() || <>Обсудить задачу<br />с техническим отделом</>}
+            <Multiline text={value(copy.cta?.title, ABOUT_CTA_COPY.title)} />
           </h2>
           <p className="abt-cta__lead">
-            {value(copy.cta?.text, 'Подберём исполнение под параметры машины и подготовим опросный лист.')}
+            {value(copy.cta?.text, ABOUT_CTA_COPY.text)}
           </p>
         </div>
         <ActionButton className="abt-cta__action" to="/contacts" onDark>
-          {value(copy.cta?.caption, 'Связаться')}
+          {value(copy.cta?.caption, ABOUT_CTA_COPY.caption)}
         </ActionButton>
         <p className="abt-cta__aside">
           Электрические машины

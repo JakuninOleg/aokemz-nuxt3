@@ -375,3 +375,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--oj-blue); outli
 @media (max-width: 1250px) { .oj-overview__intro { grid-template-columns: minmax(0,1fr) 32%; }.oj-overview__date { display: none; }.oj-overview__stats { grid-template-columns: repeat(4,minmax(0,1fr)); }.oj-overview__stats .oj-analytics--compact { grid-column: 1/-1; }.oj-analytics--compact .oj-analytics__summary { min-height: 48px; }.oj-analytics__summary svg { width: 30%; }.oj-overview__columns { grid-template-columns: minmax(0,1.6fr) minmax(280px,1fr); }.oj-overview__stat > strong { margin-left: 0; }.oj-overview__stat p { padding-left: 14px; }.oj-dot { left: 0; } }
 @media (max-width: 1024px) { .oj-header.is-nav-open { left: 0; }.oj-header { padding: 12px 18px; gap: 12px; }.oj-header__user small { display: none; }.oj-search kbd { display: none; }.oj-overview { padding: 20px; }.oj-overview__columns { grid-template-columns: 1fr; }.oj-overview__aside { grid-template-columns: 1fr 1fr; }.oj-overview__leads { grid-column: 1/-1; }.oj-nav { padding-top: 80px; }.oj-overview__changes td:first-child { width: auto; } }
 @media (max-width: 600px) { .oj-header { height: 60px; padding: 10px 12px; gap: 8px; }.template-default { padding-top: 60px; }.oj-search { flex: 1; width: auto; padding: 0 8px; gap: 6px; }.oj-search input { font-size: 12px; }.oj-header__site { display: none; }.oj-header__user > span:not(.oj-header__avatar) { display: none; }.oj-header__avatar { width: 30px; height: 30px; }.oj-overview { padding: 18px 14px; }.oj-overview__intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }.oj-overview__intro h1 { font-size: 25px; }.oj-overview__intro p { font-size: 13px; }.oj-overview__banner { height: 92px; }.oj-overview__stats { grid-template-columns: 1fr 1fr; gap: 10px; }.oj-overview__stat > a { gap: 8px; }.oj-overview__stat { padding: 13px; }.oj-overview__stats--editor { grid-template-columns: 1fr 1fr; }.oj-overview__aside { grid-template-columns: 1fr; }.oj-panel { padding: 16px 12px; }.oj-overview__changes table { min-width: 490px; }.oj-overview .oj-analytics { padding: 16px 14px; }.oj-overview__leads { grid-column: auto; }.oj-overview__quick a { min-height: 44px; }.oj-header__menu { width: 28px; }.oj-nav { padding-top: 74px; } }
+
+.oj-editorial-media {
+  color: var(--theme-elevation-700);
+  margin-top: .5rem;
+  font-size: .875rem;
+
+  p { margin: .45rem 0; }
+  figure { margin: .65rem 0; }
+  img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    max-height: 180px;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--theme-elevation-200);
+    border-radius: .35rem;
+  }
+  figcaption { margin-top: .35rem; }
+}

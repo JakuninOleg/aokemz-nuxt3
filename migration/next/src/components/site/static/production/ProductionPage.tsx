@@ -1,6 +1,7 @@
 import { editorial, editorialPhoto, photoAttrs, value } from '@/lib/editorial-content';
 import { editorialHero } from '@/lib/editorial-hero';
 import { EditorialHeroPhoto } from '../../EditorialHeroPhoto';
+import { PRODUCTION_QUALITY_COPY, PRODUCTION_STAGES_COPY } from '@/lib/editorial-defaults';
 import Link from '@/components/site/PublicLink';
 import {
   PRODUCTION_CAPABILITIES,
@@ -60,8 +61,8 @@ export async function ProductionPage() {
       <section className="production-section ref-container" aria-labelledby="production-stages-title">
         <div className="production-section__head">
           <div>
-            <h2 id="production-stages-title">{value(copy.stages?.title, 'Этапы производства')}</h2>
-            <p>{value(copy.stages?.text, 'От конструкции до стенда: ключевые процессы площадки в Карпинске.')}</p>
+            <h2 id="production-stages-title">{value(copy.stages?.title, PRODUCTION_STAGES_COPY.title)}</h2>
+            <p>{value(copy.stages?.text, PRODUCTION_STAGES_COPY.text)}</p>
           </div>
           <Link href="/products" className="production-link">
             Подробнее <span aria-hidden="true">→</span>
@@ -125,9 +126,9 @@ export async function ProductionPage() {
       <section className="production-quality" aria-labelledby="quality-title">
         <div className="ref-container production-quality__grid">
           <div>
-            <h2 id="quality-title">{value(copy.quality?.title, 'Контроль качества')}</h2>
+            <h2 id="quality-title">{value(copy.quality?.title, PRODUCTION_QUALITY_COPY.title)}</h2>
             <p>
-              {value(copy.quality?.text, 'Машины проходят электрические и механические испытания на стендах завода. Продукция соответствует требованиям ГОСТ и ТУ.')}
+              {value(copy.quality?.text, PRODUCTION_QUALITY_COPY.text)}
             </p>
           </div>
           <ul>

@@ -1,4 +1,6 @@
 import { editorialPhoto, photoAttrs, editorial, value } from '@/lib/editorial-content';
+import { HOME_ENGINEERING_COPY } from '@/lib/editorial-defaults';
+import { Multiline } from '../static/multiline';
 import { HOME_PRODUCTION_STAGES } from '@/lib/home-content';
 import { HomeActionButton } from './HomeActionButton';
 import { HomeEngineeringIcon } from './HomeEngineeringIcon';
@@ -10,12 +12,12 @@ export async function HomeProduction() {
       <div className="ref-production__copy">
         <p className="ref-label">Производство</p>
         <h2 id="production-title" className="ref-title">
-          {copy.engineering?.title?.trim() || <>Инженерия<br />в реальном<br />масштабе</>}
+          <Multiline text={value(copy.engineering?.title, HOME_ENGINEERING_COPY.title)} />
         </h2>
         <p className="ref-body">
-          {value(copy.engineering?.text, 'Полный цикл на одной площадке: от проектирования до испытаний. Конструкторский отдел, литьё, механообработка и сборка в Карпинске.')}
+          {value(copy.engineering?.text, HOME_ENGINEERING_COPY.text)}
         </p>
-        <HomeActionButton href="/production">{value(copy.engineering?.caption, 'О производстве')}</HomeActionButton>
+        <HomeActionButton href="/production">{value(copy.engineering?.caption, HOME_ENGINEERING_COPY.caption)}</HomeActionButton>
       </div>
       <picture>
         {!photo && <source

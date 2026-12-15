@@ -1,4 +1,6 @@
 import { editorial, editorialPhoto, photoAttrs, value } from '@/lib/editorial-content';
+import { ABOUT_CYCLE_COPY } from '@/lib/editorial-defaults';
+import { Multiline } from '../multiline';
 import Link from '@/components/site/PublicLink';
 import { ABOUT_CYCLE, ABOUT_CYCLE_MEDIA } from '@/lib/static-content/about';
 
@@ -10,9 +12,9 @@ export async function AboutCycle() {
         <div className="ref-container abt-cycle__head">
           <p className="ref-label">Производство</p>
           <h2 id="about-cycle-title" className="ref-title">
-            {value(copy.cycle?.title, 'Полный цикл на одной площадке')}
+            {value(copy.cycle?.title, ABOUT_CYCLE_COPY.title)}
           </h2>
-          <p className="ref-body">{copy.cycle?.text?.trim() || <>Все ключевые этапы, от разработки до испытаний, выполняются на территории завода.<br />Контролируем качество на каждом шаге и отвечаем за результат перед заказчиком.</>}</p>
+          <p className="ref-body"><Multiline text={value(copy.cycle?.text, ABOUT_CYCLE_COPY.text)} /></p>
           <Link className="abt-text-link" href="/production">
             Как мы работаем <span aria-hidden="true">→</span>
           </Link>
