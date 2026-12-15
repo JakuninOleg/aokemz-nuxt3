@@ -161,3 +161,6 @@ try {
   if (started) await postgres.stop();
   console.log("Isolated test DB directory:", dir);
 }
+
+// End this isolated CLI process after PostgreSQL shutdown; Payload may retain a reconnect timer.
+process.exit(0);
