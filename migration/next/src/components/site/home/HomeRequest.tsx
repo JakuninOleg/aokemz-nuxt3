@@ -1,14 +1,16 @@
+import { editorialPhoto, photoAttrs } from '@/lib/editorial-content';
 import { LeadForm } from '@/components/site/LeadForm';
 import { HomeEngineeringIcon } from './HomeEngineeringIcon';
 
-export function HomeRequest() {
+export async function HomeRequest() {
+  const photo = await editorialPhoto('home-editorial', 'request');
   return (
     <section
       id="technical-request"
       className="ref-request"
       aria-labelledby="request-title"
     >
-      <img className="ref-request__background" src="/media/hero-excavator-schematic.webp" alt="" loading="lazy" fetchPriority="low" decoding="async" />
+      <img className="ref-request__background" {...photoAttrs(photo, '/media/hero-excavator-schematic.webp', '', 1536, 1024, '100vw')} alt="" loading="lazy" fetchPriority="low" decoding="async" />
       <div className="ref-container ref-request__grid">
         <div className="ref-request__copy">
           <p className="ref-label">Запросить подбор</p>

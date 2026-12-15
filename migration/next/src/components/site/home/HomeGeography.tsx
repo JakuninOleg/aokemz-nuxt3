@@ -1,7 +1,9 @@
+import { editorialPhoto, photoAttrs } from '@/lib/editorial-content';
 import { HOME_GEO_CUSTOMERS } from '@/lib/home-content';
 import { HomeActionButton } from './HomeActionButton';
 
-export function HomeGeography() {
+export async function HomeGeography() {
+  const photo = await editorialPhoto('home-editorial', 'geography');
   return (
     <section className="ref-geography ref-container" aria-labelledby="geography-title">
       <div className="ref-geography__copy">
@@ -19,15 +21,12 @@ export function HomeGeography() {
       </div>
       <div className="ref-geography__map">
         <picture>
-          <source
+          {!photo && <source
             media="(max-width: 720px)"
             srcSet="/media/generated/supply-geography-map-v2-800.webp"
-          />
+          />}
           <img
-            src="/media/generated/supply-geography-map-v2.webp"
-            alt="Карта поставок КЭМЗ: Карпинск, Россия, Казахстан, Узбекистан, Индия"
-            width={1600}
-            height={800}
+            {...photoAttrs(photo, '/media/generated/supply-geography-map-v2.webp', 'Карта поставок КЭМЗ: Карпинск, Россия, Казахстан, Узбекистан, Индия', 1600, 800, '(max-width: 720px) 100vw, 65vw')}
             loading="lazy"
             decoding="async"
           />

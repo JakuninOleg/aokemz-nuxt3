@@ -1,3 +1,4 @@
+import { editorialPhoto, photoAttrs } from '@/lib/editorial-content';
 import Link from '@/components/site/PublicLink';
 import { categories } from '@/lib/public-content';
 import { HOME_SHOWCASE_TILES, matchShowcaseHref } from '@/lib/home-content';
@@ -8,6 +9,8 @@ export async function HomeShowcase() {
     HOME_SHOWCASE_TILES,
     records.map((item) => ({ title: item.title, slug: item.slug })),
   );
+
+  const photos = await Promise.all(tiles.map((_, index) => editorialPhoto('home-editorial', `showcase${index + 1}`)));
 
   return (
     <section className="ref-showcase" aria-labelledby="products-title">
@@ -43,12 +46,8 @@ export async function HomeShowcase() {
               .join(' ')}
           >
             <img
-              src={`/media/generated/${product.image}-720.webp`}
-              srcSet={`/media/generated/${product.image}-480.webp 480w, /media/generated/${product.image}-720.webp 720w`}
-              sizes="(max-width: 720px) 100vw, (max-width: 1180px) 50vw, 720px"
-              alt={product.alt}
-              width={720}
-              height={480}
+              {...photoAttrs(photos[index], `/media/generated/${product.image}-720.webp`, product.alt, 720, 480,
+                '(max-width: 720px) 100vw, (max-width: 1180px) 50vw, 720px', `/media/generated/${product.image}-480.webp 480w, /media/generated/${product.image}-720.webp 720w`)}
               loading="lazy"
               decoding="async"
             />

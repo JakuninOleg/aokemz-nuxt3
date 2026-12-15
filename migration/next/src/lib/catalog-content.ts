@@ -1,4 +1,6 @@
 import 'server-only';
+import { editorialPhoto } from './editorial-content';
+import { categorySlots } from './editorial-fields';
 import { cache } from 'react';
 import { getPayload } from 'payload';
 import config from '@payload-config';
@@ -211,6 +213,9 @@ export async function categoryHeroMedia(
 ): Promise<{ src: string; srcSet?: string; alt: string }> {
   const staticVariants = (src: string) => [640, 960, 1600]
     .map(width => `${src.replace(/\.webp$/, `-delivery-${width}.webp`)} ${width}w`).join(', ');
+  const slot = Object.hasOwn(categorySlots, slug) ? categorySlots[slug] : undefined;
+  const replacement = slot ? await editorialPhoto('catalog-editorial', slot) : null;
+  if (replacement) return { src: replacement.url, srcSet: replacement.srcSet, alt: replacement.alt || categoryTitle };
   const override = CATEGORY_HERO_OVERRIDES[slug as keyof typeof CATEGORY_HERO_OVERRIDES];
   if (slug === 'excavator') {
     return { src: PRODUCTS_HERO.image, srcSet: staticVariants(PRODUCTS_HERO.image), alt: categoryTitle || 'Оборудование КЭМЗ' };

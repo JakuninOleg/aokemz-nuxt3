@@ -102,12 +102,22 @@ export interface Config {
     'home-editorial': HomeEditorial;
     'about-editorial': AboutEditorial;
     'production-editorial': ProductionEditorial;
+    'documents-editorial': DocumentsEditorial;
+    'news-editorial': NewsEditorial;
+    'contacts-editorial': ContactsEditorial;
+    'catalog-editorial': CatalogEditorial;
+    'legal-editorial': LegalEditorial;
   };
   globalsSelect: {
     contacts: ContactsSelect<false> | ContactsSelect<true>;
     'home-editorial': HomeEditorialSelect<false> | HomeEditorialSelect<true>;
     'about-editorial': AboutEditorialSelect<false> | AboutEditorialSelect<true>;
     'production-editorial': ProductionEditorialSelect<false> | ProductionEditorialSelect<true>;
+    'documents-editorial': DocumentsEditorialSelect<false> | DocumentsEditorialSelect<true>;
+    'news-editorial': NewsEditorialSelect<false> | NewsEditorialSelect<true>;
+    'contacts-editorial': ContactsEditorialSelect<false> | ContactsEditorialSelect<true>;
+    'catalog-editorial': CatalogEditorialSelect<false> | CatalogEditorialSelect<true>;
+    'legal-editorial': LegalEditorialSelect<false> | LegalEditorialSelect<true>;
   };
   locale: null;
   widgets: {
@@ -914,13 +924,97 @@ export interface HomeEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1600 × 710 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 830 × 1150 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     mobileImage?: (number | null) | Media;
+  };
+  showcase1?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  showcase2?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  showcase3?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  showcase4?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  showcase5?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  engineering?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability1?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability2?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability3?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  capability4?: {
+    /**
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  geography?: {
+    /**
+     * Ориентир: 1600 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  request?: {
+    /**
+     * Ориентир: 1600 × 900 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -943,11 +1037,11 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1600 × 600 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     mobileImage?: (number | null) | Media;
   };
@@ -961,7 +1055,7 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -979,7 +1073,7 @@ export interface AboutEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -989,7 +1083,7 @@ export interface AboutEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1000 × 1100 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -999,7 +1093,7 @@ export interface AboutEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1013,7 +1107,13 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  peopleBackground?: {
+    /**
+     * Ориентир: 960 × 720 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1027,7 +1127,7 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1600 × 535 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1037,7 +1137,7 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1047,7 +1147,7 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1057,7 +1157,7 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1067,7 +1167,7 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1081,7 +1181,31 @@ export interface AboutEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  geography?: {
+    /**
+     * Ориентир: 1600 × 690 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  cta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1106,11 +1230,11 @@ export interface ProductionEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1600 × 900 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     mobileImage?: (number | null) | Media;
   };
@@ -1134,7 +1258,7 @@ export interface ProductionEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1148,7 +1272,7 @@ export interface ProductionEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1162,7 +1286,7 @@ export interface ProductionEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1176,7 +1300,7 @@ export interface ProductionEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1190,7 +1314,7 @@ export interface ProductionEditorial {
      */
     text?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1200,7 +1324,7 @@ export interface ProductionEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1210,7 +1334,7 @@ export interface ProductionEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1220,7 +1344,7 @@ export interface ProductionEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1230,7 +1354,7 @@ export interface ProductionEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1240,7 +1364,7 @@ export interface ProductionEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1200 × 800 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1268,7 +1392,388 @@ export interface ProductionEditorial {
      */
     caption?: string | null;
     /**
-     * JPEG, PNG или WebP до 10 МБ. Для сайта будут созданы WebP разных размеров. Заполните альтернативный текст в «Медиа».
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents-editorial".
+ */
+export interface DocumentsEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Ориентир: 1600 × 900 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  cta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  document1?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * PDF или DOCX до 20 МБ. Пустое поле оставляет текущий файл.
+     */
+    file?: (number | null) | Media;
+  };
+  document2?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * PDF или DOCX до 20 МБ. Пустое поле оставляет текущий файл.
+     */
+    file?: (number | null) | Media;
+  };
+  document3?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * PDF или DOCX до 20 МБ. Пустое поле оставляет текущий файл.
+     */
+    file?: (number | null) | Media;
+  };
+  document4?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * PDF или DOCX до 20 МБ. Пустое поле оставляет текущий файл.
+     */
+    file?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-editorial".
+ */
+export interface NewsEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Ориентир: 1600 × 680 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  cta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts-editorial".
+ */
+export interface ContactsEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Ориентир: 1600 × 680 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  entrance?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 960 × 720 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  form?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Ориентир: 900 × 1200 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catalog-editorial".
+ */
+export interface CatalogEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Ориентир: 1600 × 535 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  cta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  categoryCta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  productCta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  excavator?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  mining?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  belaz?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  drilling?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  railway?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  urban?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  other?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  developments?: {
+    /**
+     * Ориентир: 1600 × 670 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Сохранение обновляет публичную страницу. Пустое поле оставляет текущий контент.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-editorial".
+ */
+export interface LegalEditorial {
+  id: number;
+  hero?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Ориентир: 1600 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    image?: (number | null) | Media;
+    /**
+     * Ориентир: 960 × 700 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
+     */
+    mobileImage?: (number | null) | Media;
+  };
+  cta?: {
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    title?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    text?: string | null;
+    /**
+     * Пустое поле оставляет текущий текст сайта.
+     */
+    caption?: string | null;
+    /**
+     * Ориентир: 1600 × 550 px (ширина × высота), не строго. Оставьте запас по краям. JPEG, PNG или WebP до 10 МБ; админка создаст WebP-копии. Заполните альтернативный текст в «Медиа».
      */
     image?: (number | null) | Media;
   };
@@ -1313,6 +1818,69 @@ export interface HomeEditorialSelect<T extends boolean = true> {
         caption?: T;
         image?: T;
         mobileImage?: T;
+      };
+  showcase1?:
+    | T
+    | {
+        image?: T;
+      };
+  showcase2?:
+    | T
+    | {
+        image?: T;
+      };
+  showcase3?:
+    | T
+    | {
+        image?: T;
+      };
+  showcase4?:
+    | T
+    | {
+        image?: T;
+      };
+  showcase5?:
+    | T
+    | {
+        image?: T;
+      };
+  engineering?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  capability1?:
+    | T
+    | {
+        image?: T;
+      };
+  capability2?:
+    | T
+    | {
+        image?: T;
+      };
+  capability3?:
+    | T
+    | {
+        image?: T;
+      };
+  capability4?:
+    | T
+    | {
+        image?: T;
+      };
+  geography?:
+    | T
+    | {
+        image?: T;
+      };
+  request?:
+    | T
+    | {
+        image?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1365,6 +1933,11 @@ export interface AboutEditorialSelect<T extends boolean = true> {
         text?: T;
         image?: T;
       };
+  peopleBackground?:
+    | T
+    | {
+        image?: T;
+      };
   cycle?:
     | T
     | {
@@ -1401,6 +1974,19 @@ export interface AboutEditorialSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        image?: T;
+      };
+  geography?:
+    | T
+    | {
+        image?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
         image?: T;
       };
   updatedAt?: T;
@@ -1496,6 +2082,220 @@ export interface ProductionEditorialSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents-editorial_select".
+ */
+export interface DocumentsEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  document1?:
+    | T
+    | {
+        title?: T;
+        caption?: T;
+        file?: T;
+      };
+  document2?:
+    | T
+    | {
+        title?: T;
+        caption?: T;
+        file?: T;
+      };
+  document3?:
+    | T
+    | {
+        title?: T;
+        caption?: T;
+        file?: T;
+      };
+  document4?:
+    | T
+    | {
+        title?: T;
+        caption?: T;
+        file?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news-editorial_select".
+ */
+export interface NewsEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts-editorial_select".
+ */
+export interface ContactsEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  entrance?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+      };
+  form?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catalog-editorial_select".
+ */
+export interface CatalogEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
+      };
+  cta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  categoryCta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  productCta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        caption?: T;
+        image?: T;
+      };
+  excavator?:
+    | T
+    | {
+        image?: T;
+      };
+  mining?:
+    | T
+    | {
+        image?: T;
+      };
+  belaz?:
+    | T
+    | {
+        image?: T;
+      };
+  drilling?:
+    | T
+    | {
+        image?: T;
+      };
+  railway?:
+    | T
+    | {
+        image?: T;
+      };
+  urban?:
+    | T
+    | {
+        image?: T;
+      };
+  other?:
+    | T
+    | {
+        image?: T;
+      };
+  developments?:
+    | T
+    | {
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-editorial_select".
+ */
+export interface LegalEditorialSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        mobileImage?: T;
       };
   cta?:
     | T

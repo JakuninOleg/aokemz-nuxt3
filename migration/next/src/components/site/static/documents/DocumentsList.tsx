@@ -1,3 +1,4 @@
+import { editorial, editorialFile, value } from '@/lib/editorial-content';
 import { DOCUMENTS_LIST } from '@/lib/static-content/documents';
 import type { CmsDocumentItem } from '@/lib/static-content/documents-query';
 import { DocumentsFileIcon } from './DocumentsFileIcon';
@@ -12,16 +13,22 @@ type ListRow = {
   note: string;
 };
 
-export function DocumentsList({ cmsDocuments = [] }: { cmsDocuments?: CmsDocumentItem[] }) {
-  const localKeys = new Set(DOCUMENTS_LIST.map((d) => d.href));
+export async function DocumentsList({ cmsDocuments = [] }: { cmsDocuments?: CmsDocumentItem[] }) {
+  const copy = await editorial('documents-editorial');
+  const defaults = await Promise.all(DOCUMENTS_LIST.map(async (doc, index) => {
+    const key = 'document' + (index + 1);
+    const file = await editorialFile('documents-editorial', key);
+    return {
+      key: doc.href,
+      title: value(copy[key]?.title, doc.title),
+      href: file?.url || doc.href,
+      ext: file ? (file.mimeType === 'application/pdf' ? 'PDF' : 'DOCX') : doc.ext,
+      note: value(copy[key]?.caption, doc.note),
+    };
+  }));
+  const localKeys = new Set([...DOCUMENTS_LIST.map(d => d.href), ...defaults.map(d => d.href)]);
   const rows: ListRow[] = [
-    ...DOCUMENTS_LIST.map((d) => ({
-      key: d.href,
-      title: d.title,
-      href: d.href,
-      ext: d.ext,
-      note: d.note,
-    })),
+    ...defaults,
     ...cmsDocuments
       .filter((d) => d.href && !localKeys.has(d.href))
       .map((d) => ({

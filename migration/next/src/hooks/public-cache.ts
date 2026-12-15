@@ -19,4 +19,4 @@ export const publicContentChanged: CollectionAfterChangeHook = ({ doc }) => { in
 export const publicContentDeleted: CollectionAfterDeleteHook = ({ doc }) => { invalidate(); return doc; };
 export const contactsChanged: GlobalAfterChangeHook = ({ doc }) => { invalidate('/contacts', 'page'); return doc; };
 
-export const editorialChanged = (path: string): GlobalAfterChangeHook => ({ doc }) => { invalidate(path, 'page'); return doc; };
+export const editorialChanged = (path: string, includeChildren = false): GlobalAfterChangeHook => ({ doc }) => { invalidate(includeChildren ? '/' : path, includeChildren ? 'layout' : 'page'); return doc; };

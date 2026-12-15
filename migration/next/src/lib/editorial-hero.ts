@@ -8,7 +8,7 @@ const homeBase = '/media/editorial/kemz-home-client-20261130';
 const homeMobile = (format: 'avif' | 'webp') =>
   [640, 832, 1024].map(width => `${homeBase}-mobile-${width}.${format} ${width}w`).join(', ');
 const aboutAvif = '/media/about/about-hero-archive-delivery-v2.avif';
-const defaults: Record<EditorialPage, HeroPicture> = {
+const defaults = {
   'home-editorial': { src: `${homeBase}-wide.webp`,
     alt: 'Иллюстрация: здание КЭМЗ и карьерный экскаватор', width: 1600, height: 712, breakpoint: 600,
     desktop: { srcSet: `${homeBase}-wide.avif`, type: 'image/avif' },
@@ -19,8 +19,10 @@ const defaults: Record<EditorialPage, HeroPicture> = {
   'production-editorial': { src: PRODUCTION_HERO.image, alt: PRODUCTION_HERO.imageAlt, width: 1280, height: 720, breakpoint: 767,
     desktop: { srcSet: PRODUCTION_HERO.image, type: 'image/webp' }, mobile: { srcSet: PRODUCTION_HERO.mobileImage, type: 'image/webp' } },
 };
-export async function editorialHero(slug: EditorialPage): Promise<HeroPicture> {
-  const initial = defaults[slug];
+export async function editorialHero(slug: keyof typeof defaults): Promise<HeroPicture> {
+  return resolveEditorialHero(slug, defaults[slug]);
+}
+export async function resolveEditorialHero(slug: EditorialPage, initial: HeroPicture): Promise<HeroPicture> {
   const [desktop, phone] = await Promise.all([editorialPhoto(slug, 'hero'), editorialPhoto(slug, 'hero', true)]);
   const mobile = phone || desktop;
   return { ...initial,

@@ -1,7 +1,10 @@
+import { editorialPhoto, photoAttrs } from '@/lib/editorial-content';
 import { HOME_CAPABILITY_CARDS } from '@/lib/home-content';
 import { HomeActionButton } from './HomeActionButton';
 
-export function HomeCapabilities() {
+export async function HomeCapabilities() {
+  const photos = await Promise.all(HOME_CAPABILITY_CARDS.map((_, index) => editorialPhoto('home-editorial', `capability${index + 1}`)));
+
   return (
     <section className="ref-capabilities" aria-labelledby="capabilities-title">
       <div className="ref-container ref-capabilities__grid">
@@ -35,12 +38,8 @@ export function HomeCapabilities() {
             <p>{item.text}</p>
             <div className="ref-capability__media">
               <img
-                src={`/media/generated/${item.image}-720.webp`}
-                srcSet={`/media/generated/${item.image}-480.webp 480w, /media/generated/${item.image}-720.webp 720w`}
-                sizes="(max-width: 720px) 50vw, (max-width: 1180px) 25vw, 300px"
-                alt={item.alt}
-                width={720}
-                height={480}
+                {...photoAttrs(photos[index], `/media/generated/${item.image}-720.webp`, item.alt, 720, 480,
+                '(max-width: 720px) 50vw, (max-width: 1180px) 25vw, 300px', `/media/generated/${item.image}-480.webp 480w, /media/generated/${item.image}-720.webp 720w`)}
                 loading="lazy"
                 decoding="async"
               />

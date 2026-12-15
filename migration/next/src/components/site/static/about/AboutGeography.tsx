@@ -1,7 +1,9 @@
+import { editorialPhoto, photoAttrs } from '@/lib/editorial-content';
 import Link from '@/components/site/PublicLink';
 import { ABOUT_GEO_SITES } from '@/lib/static-content/about';
 
-export function AboutGeography() {
+export async function AboutGeography() {
+  const photo = await editorialPhoto('about-editorial', 'geography');
   return (
     <section className="abt-geo ref-container" aria-labelledby="about-geo-title">
       <header className="abt-geo__copy">
@@ -12,10 +14,7 @@ export function AboutGeography() {
       </header>
       <div className="abt-geo__map">
         <img
-          src="/media/about/about-geography-map.webp"
-          alt="Карта географии поставок КЭМЗ по России и странам СНГ"
-          width={1918}
-          height={820}
+          {...photoAttrs(photo, '/media/about/about-geography-map.webp', 'Карта географии поставок КЭМЗ по России и странам СНГ', 1918, 820, '(max-width: 767px) 100vw, 75vw')}
           loading="lazy"
           decoding="async"
         />

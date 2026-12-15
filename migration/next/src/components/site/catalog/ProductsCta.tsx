@@ -1,15 +1,18 @@
+import { editorial, editorialPhoto, value } from '@/lib/editorial-content';
 import { PRODUCTS_CTA } from '@/lib/catalog-content';
 import { CatalogCtaBand } from './CatalogCtaBand';
 
-export function ProductsCta() {
+export async function ProductsCta() {
+  const [copy, replacement] = await Promise.all([editorial('catalog-editorial'), editorialPhoto('catalog-editorial', 'cta')]);
   return (
     <CatalogCtaBand
       className="catalog-cta"
-      title={PRODUCTS_CTA.title}
-      lead={PRODUCTS_CTA.lead}
+      title={value(copy.cta?.title, PRODUCTS_CTA.title)}
+      lead={value(copy.cta?.text, PRODUCTS_CTA.lead)}
       image={PRODUCTS_CTA.image}
       imageAlt={PRODUCTS_CTA.imageAlt}
-      buttonLabel={PRODUCTS_CTA.button}
+      replacement={replacement}
+      buttonLabel={value(copy.cta?.caption, PRODUCTS_CTA.button)}
       titleId="products-cta-title"
     />
   );

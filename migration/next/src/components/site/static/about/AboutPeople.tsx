@@ -4,7 +4,10 @@ import { ABOUT_PEOPLE } from '@/lib/static-content/about';
 import { Multiline } from '../multiline';
 
 export async function AboutPeople() {
-  const [copy, photo] = await Promise.all([editorial('about-editorial'), editorialPhoto('about-editorial', 'people')]);
+  const [copy, photo, background] = await Promise.all([
+    editorial('about-editorial'), editorialPhoto('about-editorial', 'people'),
+    editorialPhoto('about-editorial', 'peopleBackground'),
+  ]);
   return (
     <section className="abt-people" aria-labelledby="about-people-title">
       <div className="abt-people__media">
@@ -15,7 +18,8 @@ export async function AboutPeople() {
           decoding="async"
         />
       </div>
-      <div className="abt-people__panel">
+      <div className={background ? 'abt-people__panel abt-people__panel--custom' : 'abt-people__panel'}>
+        {background && <img className="abt-people__background" {...photoAttrs(background, '', '', 960, 720, '(max-width: 767px) 100vw, 40vw')} alt="" loading="lazy" decoding="async" />}
         <p className="ref-label">{ABOUT_PEOPLE.tag}</p>
         <h2 id="about-people-title" className="ref-title">
           <Multiline text={value(copy.people?.title, ABOUT_PEOPLE.title)} />

@@ -5,7 +5,7 @@ import config from '@payload-config';
 import { publicMedia, type PublicMedia } from './public-content';
 import type { EditorialPage } from './editorial-fields';
 
-type Slot = { title?: string | null; text?: string | null; caption?: string | null; image?: number | null; mobileImage?: number | null };
+type Slot = { title?: string | null; text?: string | null; caption?: string | null; image?: number | null; mobileImage?: number | null; file?: number | null };
 export const editorial = cache(async (slug: EditorialPage) =>
   (await (await getPayload({ config })).findGlobal({ slug, depth: 0, overrideAccess: true })) as unknown as Record<string, Slot | undefined>
 );
@@ -24,7 +24,14 @@ export const editorialPhoto = cache(async (slug: EditorialPage, key: string, mob
   return optimized(mobile ? slot?.mobileImage : slot?.image);
 });
 
-export function photoAttrs(item: PublicMedia | null, src: string, alt: string, width: number, height: number, sizes: string) {
+export const editorialFile = cache(async (slug: EditorialPage, key: string) => {
+  const id = (await editorial(slug))[key]?.file;
+  if (!id || !process.env.S3_BUCKET) return null;
+  const item = await publicMedia(id);
+  return item && ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(item.mimeType || '') ? item : null;
+});
+
+export function photoAttrs(item: PublicMedia | null, src: string, alt: string, width: number, height: number, sizes: string, srcSet?: string) {
   return item ? { src: item.url, srcSet: item.srcSet, sizes, width, height, alt: item.alt || alt }
-    : { src, alt, width, height };
+    : { src, alt, width, height, srcSet, sizes: srcSet ? sizes : undefined };
 }

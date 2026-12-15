@@ -292,6 +292,20 @@
     filter: grayscale(1);
     opacity: 0.45;
   }
+  .abt-people__panel--custom::before {
+    content: none;
+  }
+  .abt-people__background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: -2;
+    filter: grayscale(1);
+    opacity: .45;
+  }
   .abt-people__panel::after {
     content: "";
     position: absolute;
@@ -575,6 +589,20 @@
     color: white;
     background: #052c48 url("/media/about/about-blueprint-background.webp") center /
       cover;
+  }
+  .abt-cta--custom {
+    position: relative;
+    background: #052c48;
+    isolation: isolate;
+  }
+  .abt-cta__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .48;
+    z-index: -1;
   }
   .abt-cta__inner {
     position: relative;

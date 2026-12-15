@@ -1,3 +1,4 @@
+import { editorial, editorialPhoto, value } from '@/lib/editorial-content';
 import Link from '@/components/site/PublicLink';
 import { HomeActionButton } from '@/components/site/home/HomeActionButton';
 import { HomeEngineeringIcon } from '@/components/site/home/HomeEngineeringIcon';
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export async function ProductDetail({ category, product, media, leadText, related }: Props) {
+  const [copy, replacement] = await Promise.all([editorial('catalog-editorial'), editorialPhoto('catalog-editorial', 'productCta')]);
   const path = `/products/${category.slug}/${product.slug}`;
   const url = `https://aokemz.ru${path}`;
   const typeLabel = product.equipmentType?.trim() || '';
@@ -128,11 +130,12 @@ export async function ProductDetail({ category, product, media, leadText, relate
 
       <CatalogCtaBand
         className="product-detail-cta ref-container"
-        title={CATEGORY_CTA.title}
-        lead={CATEGORY_CTA.lead}
+        title={value(copy.productCta?.title, CATEGORY_CTA.title)}
+        lead={value(copy.productCta?.text, CATEGORY_CTA.lead)}
         image="/media/documents/docs-cta-motors.webp"
+        replacement={replacement}
         imageAlt="Электродвигатели в цехе и чертёж на синем фоне"
-        buttonLabel="Связаться с инженером"
+        buttonLabel={value(copy.productCta?.caption, 'Связаться с инженером')}
         aside={CATEGORY_CTA.aside}
         titleId="product-cta-title"
       />
